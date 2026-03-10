@@ -1,0 +1,180 @@
+1.To create a simple Android application in Java to demonstrate the 
+Activity Life Cycle and observe the output in Logcat 
+ <?xml version="1.0" encoding="utf-8"?> 
+<androidx.constraintlayout.widget.ConstraintLayout 
+    xmlns:android="http://schemas.android.com/apk/res/android" 
+    xmlns:app="http://schemas.android.com/apk/res-auto" 
+    xmlns:tools="http://schemas.android.com/tools" 
+    android:layout_width="match_parent" 
+    android:layout_height="match_parent" 
+    tools:context=".MainActivity"> 
+<TextView 
+        android:layout_width="wrap_content" 
+        android:layout_height="wrap_content" 
+        android:text="Activity Lifecycle Demo" 
+        android:textSize="24sp" 
+        android:textStyle="bold" 
+        app:layout_constraintTop_toTopOf="parent" 
+        app:layout_constraintBottom_toBottomOf="parent" 
+        app:layout_constraintStart_toStartOf="parent" 
+        app:layout_constraintEnd_toEndOf="parent"/> 
+ </androidx.constraintlayout.widget.ConstraintLayout> 
+ 
+ Java Code 
+ 
+ package com.example.activitylifecycle; 
+ import androidx.appcompat.app.AppCompatActivity; 
+import android.os.Bundle; 
+import android.util.Log; 
+ 
+public class MainActivity extends AppCompatActivity { 
+ 
+    @Override 
+    protected void onCreate(Bundle savedInstanceState) { 
+        super.onCreate(savedInstanceState); 
+        setContentView(R.layout.activity_main); 
+        Log.d("MyActivity", "onCreate() method called"); 
+    } 
+ 
+    @Override 
+    protected void onStart() { 
+        super.onStart(); 
+        Log.d("MyActivity", "onStart() method called"); 
+    } 
+ 
+    @Override 
+    protected void onResume() { 
+        super.onResume(); 
+        Log.d("MyActivity", "onResume() method called"); 
+    } 
+ 
+    @Override 
+    protected void onPause() { 
+        super.onPause(); 
+        Log.d("MyActivity", "onPause() method called"); 
+    } 
+ 
+    @Override 
+    protected void onStop() { 
+        super.onStop(); 
+        Log.d("MyActivity", "onStop() method called"); 
+    } 
+ 
+    @Override 
+    protected void onRestart() { 
+        super.onRestart(); 
+        Log.d("MyActivity", "onRestart() method called"); 
+    } 
+ 
+    @Override 
+    protected void onDestroy() { 
+        super.onDestroy(); 
+        Log.d("MyActivity", "onDestroy() method called"); 
+    } 
+} 
+
+login successful 
+ 
+<?xml version="1.0" encoding="utf-8"?> 
+<LinearLayout 
+xmlns:android="http://schemas.android.com/apk/res/android" 
+android:orientation="vertical" 
+android:padding="30dp" 
+android:gravity="center" 
+android:layout_width="match_parent" 
+android:layout_height="match_parent"> 
+<EditText 
+android:id="@+id/email" 
+android:hint="Enter Email" 
+android:layout_width="match_parent" 
+android:layout_height="wrap_content"/> 
+<EditText 
+android:id="@+id/password" 
+        android:hint="Enter Password" 
+        android:inputType="textPassword" 
+        android:layout_width="match_parent" 
+        android:layout_height="wrap_content" 
+        android:layout_marginTop="15dp"/> 
+ 
+    <Button 
+        android:id="@+id/loginBtn" 
+        android:text="Login" 
+        android:layout_width="wrap_content" 
+        android:layout_height="wrap_content" 
+        android:layout_marginTop="20dp"/> 
+ 
+</LinearLayout> 
+ 
+JAVA 
+ 
+package com.example.loginapp; 
+import android.content.Intent; 
+import android.os.Bundle; 
+import android.view.View; 
+import android.widget.Button; 
+import android.widget.EditText; 
+import androidx.appcompat.app.AppCompatActivity; 
+public class MainActivity extends AppCompatActivity { 
+ 
+    EditText email, password; 
+    Button loginBtn; 
+ 
+    @Override 
+    protected void onCreate(Bundle savedInstanceState) { 
+        super.onCreate(savedInstanceState); 
+        setContentView(R.layout.activity_main); 
+ 
+        email = findViewById(R.id.email); 
+        password = findViewById(R.id.password); 
+        loginBtn = findViewById(R.id.loginBtn); 
+ 
+        loginBtn.setOnClickListener(new View.OnClickListener() { 
+            @Override 
+            public void onClick(View v) { 
+ 
+                String e = email.getText().toString(); 
+                String p = password.getText().toString(); 
+ 
+                if(e.equals("admin@gmail.com") && p.equals("1234")) 
+                { 
+                    Intent i = new Intent(MainActivity.this, 
+SuccessActivity.class); 
+                    startActivity(i); 
+                } 
+            } 
+        }); 
+ 
+    } 
+} 
+ 
+ Sencond xml 
+ <?xml version="1.0" encoding="utf-8"?> 
+<LinearLayout 
+xmlns:android="http://schemas.android.com/apk/res/android" 
+    android:background="#FFF176" 
+    android:gravity="center" 
+    android:layout_width="match_parent" 
+    android:layout_height="match_parent"> 
+ 
+    <TextView 
+        android:text="Login Successful" 
+        android:textSize="32sp" 
+        android:textColor="#2E7D32" 
+        android:textStyle="bold" 
+        android:layout_width="wrap_content" 
+        android:layout_height="wrap_content"/> 
+ 
+</LinearLayout> 
+ 
+Second java 
+package com.example.loginapp; 
+import android.os.Bundle; 
+import androidx.appcompat.app.AppCompatActivity; 
+public class SuccessActivity extends AppCompatActivity { 
+ @Override 
+    protected void onCreate(Bundle savedInstanceState) { 
+        super.onCreate(savedInstanceState); 
+        setContentView(R.layout.activity_success); 
+    } 
+} 
+        
